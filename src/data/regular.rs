@@ -39,7 +39,8 @@ pub(crate) enum DataCommands {
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
 pub struct WorkspaceBasic {
     /// The workspace Id
-    pub id: WorkspaceId,
+    #[serde(default)]
+    pub id: Option<WorkspaceId>,
     /// The workspace's name
     pub name: String,
 }
@@ -47,7 +48,7 @@ pub struct WorkspaceBasic {
 impl WorkspaceBasic {
     /// If this is a special workspace
     pub fn is_special(&self) -> bool {
-        self.name.starts_with("special:")
+        self.id.is_none()
     }
 }
 
@@ -160,8 +161,8 @@ create_data_struct!(
 /// This struct holds information for a workspace
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
 pub struct Workspace {
-    /// The workspace Id
-    pub id: WorkspaceId,
+    /// The workspace Id. Special workspaces hold no id
+    pub id: Option<WorkspaceId>,
     /// The workspace's name
     pub name: String,
     /// The monitor the workspace is on
@@ -191,7 +192,7 @@ pub struct Workspace {
 impl Workspace {
     /// If this is a special workspace
     pub fn is_special(&self) -> bool {
-        self.name.starts_with("special:")
+        self.id.is_none()
     }
 }
 
